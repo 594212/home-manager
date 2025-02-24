@@ -63,7 +63,6 @@
     bat
     plantuml-c4
     # ventoy
-    mangohud
     imagemagick
     nerd-fonts.jetbrains-mono
     nerd-fonts.fira-code
@@ -88,7 +87,6 @@
     firefox
     brave
     w3m
-    urlencode
 
     mermaid-cli
     (writeShellScriptBin "plt" ''
@@ -184,10 +182,4 @@
     settings.promptToReturnFromSubprocess = false;
   };
 
-  # programs.gh = {
-  #   enable = true;
-  #   settings.git_protocol = "ssh";
-  # };
-
-  # programs.gh-dash = { enable = true; };
 }
