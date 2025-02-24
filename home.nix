@@ -5,8 +5,8 @@
   home.homeDirectory = "/home/sul";
   home.stateVersion = "24.11"; # Please read the comment before changing.
 
-  nixpkgs.config.allowUnfreePredicate = pkg:
-    builtins.elem (lib.getName pkg) [ "vscode" ];
+  # nixpkgs.config.allowUnfreePredicate = pkg:
+  #   builtins.elem (lib.getName pkg) [ "vscode" ];
 
   fonts.fontconfig.enable = true;
 
@@ -16,13 +16,13 @@
 
   home.packages = with pkgs; [
     vim
-    micro
-    vscode
-    elvish
+    # micro
+    # vscode
+    # elvish
 
     #c lang
-    ninja
-    xmake
+    # ninja
+    # xmake
     # cmake
     pkg-config
 
@@ -32,16 +32,16 @@
     # lld
 
     #zig
-    zig
-    zls
+    # zig
+    # zls
 
     go
     php
     # ruby_3_4
     # python39
-    nodejs_22
-    typescript
-    dart-sass
+    # nodejs_22
+    # typescript
+    # dart-sass
     bun
 
     #rust
@@ -84,8 +84,6 @@
     asciidoctor-with-extensions
 
     #browser
-    firefox
-    brave
     w3m
 
     mermaid-cli

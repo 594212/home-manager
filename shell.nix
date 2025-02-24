@@ -219,60 +219,6 @@
     enableZshIntegration = true;
   };
 
-  programs.alacritty = {
-    enable = true;
-    package = (config.lib.nixGL.wrap pkgs.alacritty);
-    settings = {
-      keyboard.bindings = [
-        {
-          key = "Backspace";
-          mods = "Control";
-          chars = "\\b";
-        }
-        {
-          key = "N";
-          mods = "Control|Shift";
-          action = "CreateNewWindow";
-        }
-      ];
-
-      terminal.shell = {
-        program = "${pkgs.zsh}/bin/zsh";
-        args = [ "-l" ];
-      };
-      window = {
-        decorations = "Full";
-        padding = {
-          x = 5;
-          y = 2;
-        };
-        dynamic_padding = true;
-      };
-      font = {
-        size = 14;
-        normal = {
-          family = "Hack Nerd Font Mono";
-          style = "Regular";
-        };
-        bold = {
-          family = "Hack Nerd Font Mono";
-          style = "Bold";
-        };
-        italic = {
-          family = "Hack Nerd Font Mono";
-          style = "Italic";
-        };
-      };
-      cursor.style = {
-        shape = "Beam";
-        blinking = "On";
-      };
-      general = {
-        import = [ "${pkgs.alacritty-theme}/gruvbox_material_hard_dark.toml" ];
-      };
-    };
-  };
-
   programs.eza = {
     enable = true;
     enableNushellIntegration = true;
