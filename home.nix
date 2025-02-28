@@ -85,8 +85,8 @@
     #docs
     asciidoctor-with-extensions
 
-    #browser
-    firefox
+    #browsers
+    # firefox
     brave
     w3m
     urlencode
