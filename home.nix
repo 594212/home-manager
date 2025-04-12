@@ -18,8 +18,10 @@
     vim
     micro
     vscode
+    v2raya
 
     elvish
+
     #c lang
     ninja
     xmake
@@ -41,16 +43,18 @@
     # python39
     nodejs_22
     typescript
+    deno
 
     dart-sass
     bun
 
     #rust
-    rustup
-    openssl
-    openssl.dev
-    perl
-    emscripten
+    # cargo
+    # rustc
+    # openssl
+    # openssl.dev
+    # perl
+    # emscripten
 
     #utils
     xh
@@ -81,6 +85,9 @@
     ccls
     #fmt
     nixfmt-classic
+    gopls
+    golines
+    gofumpt
 
     #docs
     asciidoctor-with-extensions
@@ -165,13 +172,14 @@
     settings = {
       editor = {
         line-number = "relative";
+        auto-completion = false;
         cursor-shape = {
           insert = "bar";
           normal = "block";
           select = "underline";
         };
       };
-      theme = "acme";
+      theme = "cyan_light";
     };
     languages = {
       language-server.rust-analyzer = with pkgs; {

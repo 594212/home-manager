@@ -4,7 +4,6 @@
     enable = true;
     defaultKeymap = "emacs";
     shellAliases = {
-      cat = "bat --paging=never";
       lzg = "lazygit";
       lzd = "lazydocker";
       vi = "nvim";
@@ -39,6 +38,7 @@
       vi = "nvim";
       yy = "yazi";
       pf = "fzf --preview 'bat --color=always --style=numbers,changes {1}'";
+      ll = "ls -las type";
     };
 
     bashrcExtra = ''
@@ -233,6 +233,10 @@
     enable = true;
     package = (config.lib.nixGL.wrap pkgs.alacritty);
     settings = {
+      colors = {
+        primary.background = "#ebebeb";
+        normal.blue = "#1d7d67";
+      };
       keyboard.bindings = [
         {
           key = "Backspace";
@@ -247,7 +251,7 @@
       ];
 
       terminal.shell = {
-        program = "${pkgs.zsh}/bin/zsh";
+        program = "/usr/bin/bash";
         args = [ "-l" ];
       };
       window = {
@@ -259,17 +263,17 @@
         dynamic_padding = true;
       };
       font = {
-        size = 14;
+        size = 12;
         normal = {
-          family = "Hack Nerd Font Mono";
+          family = "Iosevka Nerd Font Mono";
           style = "Regular";
         };
         bold = {
-          family = "Hack Nerd Font Mono";
+          family = "Iosevka Nerd Font Mono";
           style = "Bold";
         };
         italic = {
-          family = "Hack Nerd Font Mono";
+          family = "Iosevka Nerd Font Mono";
           style = "Italic";
         };
       };
@@ -278,7 +282,10 @@
         blinking = "On";
       };
       general = {
-        import = [ "${pkgs.alacritty-theme}/gruvbox_material_hard_dark.toml" ];
+        import = [
+          #"${pkgs.alacritty-theme}/gruvbox_material_hard_dark.toml"
+          "${pkgs.alacritty-theme}/share/alacritty-theme/github_light_colorblind.toml"
+        ];
       };
     };
   };
