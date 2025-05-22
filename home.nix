@@ -18,7 +18,8 @@
     vim
     micro
     vscode
-    v2raya
+    nekoray
+    btop
 
     elvish
 
@@ -27,6 +28,7 @@
     xmake
     # cmake
     pkg-config
+    gf
 
     # gnumake
     # clang
@@ -47,6 +49,7 @@
 
     dart-sass
     bun
+    closurecompiler
 
     #rust
     # cargo
@@ -152,7 +155,8 @@
     };
   };
   home.sessionVariables = {
-    PKG_CONFIG_PATH = "${pkgs.openssl.dev}/lib/pkgconfig";
+    PKG_CONFIG_PATH =
+      "${pkgs.openssl.dev}/lib/pkgconfig:/usr/lib/pkgconfig:/usr/lib64/pkgconfig:/usr/share/pkgconfig:/usr/local/lib/pkgconfig";
     DOCKER_HOST = "unix:///run/user/1000/docker.sock";
     OPENSSL_DEV = "openssl.dev";
     SUDO_EDITOR = "${pkgs.helix}/bin/hx";
@@ -180,16 +184,24 @@
         };
       };
       theme = "cyan_light";
+      keys.normal = { "C-n" = [ "search_selection" "extend_search_next" ]; };
     };
     languages = {
       language-server.rust-analyzer = with pkgs; {
         command = "${rust-analyzer}/bin/rust-analyzer";
       };
-      language = [{
-        auto-format = true;
-        formatter = { command = "nixfmt"; };
-        name = "nix";
-      }];
+      language = [
+        {
+          auto-format = true;
+          formatter = { command = "nixfmt"; };
+          name = "nix";
+        }
+        {
+          name = "c";
+          auto-format = false;
+          language-servers = [ ];
+        }
+      ];
     };
   };
 

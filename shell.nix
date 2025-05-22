@@ -138,6 +138,7 @@
     enableNushellIntegration = true;
     enableBashIntegration = false;
     enableZshIntegration = true;
+    flags = [ "--disable-up-arrow" ];
     settings = {
       dialect = "us";
       ignored_commands = [ "cd" "ls" "vi" ];
