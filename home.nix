@@ -15,6 +15,8 @@
   nixGL.offloadWrapper = "nvidiaPrime";
 
   home.packages = with pkgs; [
+    tectonic
+
     vim
     micro
     vscode
