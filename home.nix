@@ -16,15 +16,19 @@
 
   home.packages = with pkgs; [
     vim
-    # micro
-    # vscode
-    # elvish
+    micro
+    vscode
+    nekoray
+    btop
+
+    elvish
 
     #c lang
     # ninja
     # xmake
     # cmake
     pkg-config
+    gf
 
     # gnumake
     # clang
@@ -43,13 +47,15 @@
     # typescript
     # dart-sass
     bun
+    closurecompiler
 
     #rust
-    rustup
-    openssl
-    openssl.dev
-    perl
-    emscripten
+    # cargo
+    # rustc
+    # openssl
+    # openssl.dev
+    # perl
+    # emscripten
 
     #utils
     xh
@@ -79,6 +85,9 @@
     ccls
     #fmt
     nixfmt-classic
+    gopls
+    golines
+    gofumpt
 
     #docs
     asciidoctor-with-extensions
@@ -123,7 +132,12 @@
   };
 
   home.file = { };
-  home.sessionPath = [ "$HOME/.cargo/bin" "$HOME/go/bin" "$HOME/.local/bin" ];
+  home.sessionPath = [
+    "$HOME/.cargo/bin"
+    "$HOME/go/bin"
+    "$HOME/.local/bin"
+    "$HOME/.cache/.bun/bin"
+  ];
   home.file = {
     ".config/zk" = {
       source = ./zk;
@@ -135,7 +149,8 @@
     };
   };
   home.sessionVariables = {
-    PKG_CONFIG_PATH = "${pkgs.openssl.dev}/lib/pkgconfig";
+    PKG_CONFIG_PATH =
+      "${pkgs.openssl.dev}/lib/pkgconfig:/usr/lib/pkgconfig:/usr/lib64/pkgconfig:/usr/share/pkgconfig:/usr/local/lib/pkgconfig";
     DOCKER_HOST = "unix:///run/user/1000/docker.sock";
     OPENSSL_DEV = "openssl.dev";
     SUDO_EDITOR = "${pkgs.helix}/bin/hx";
@@ -155,23 +170,32 @@
     settings = {
       editor = {
         line-number = "relative";
+        auto-completion = false;
         cursor-shape = {
           insert = "bar";
           normal = "block";
           select = "underline";
         };
       };
-      theme = "jetbrains_dark";
+      theme = "cyan_light";
+      keys.normal = { "C-n" = [ "search_selection" "extend_search_next" ]; };
     };
     languages = {
       language-server.rust-analyzer = with pkgs; {
         command = "${rust-analyzer}/bin/rust-analyzer";
       };
-      language = [{
-        auto-format = true;
-        formatter = { command = "nixfmt"; };
-        name = "nix";
-      }];
+      language = [
+        {
+          auto-format = true;
+          formatter = { command = "nixfmt"; };
+          name = "nix";
+        }
+        {
+          name = "c";
+          auto-format = false;
+          language-servers = [ ];
+        }
+      ];
     };
   };
 
