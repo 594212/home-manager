@@ -1,4 +1,4 @@
-{ nixgl, config, pkgs, lib, ... }:
+{ config, pkgs, lib, ... }:
 
 {
   home.username = "sul";
@@ -10,16 +10,14 @@
 
   fonts.fontconfig.enable = true;
 
-  nixGL.packages = nixgl.packages;
-  nixGL.defaultWrapper = "mesa";
-  nixGL.offloadWrapper = "nvidiaPrime";
+  # nixGL.packages = nixgl.packages;
+  # nixGL.defaultWrapper = "mesa";
+  # nixGL.offloadWrapper = "nvidiaPrime";
 
   home.packages = with pkgs; [
     vim
     micro
-    vscode
-    nekoray
-    btop
+    # btop
 
     elvish
 
@@ -27,8 +25,8 @@
     # ninja
     # xmake
     # cmake
-    pkg-config
-    gf
+    # pkg-config
+    # gf
 
     # gnumake
     # clang
@@ -45,9 +43,9 @@
     # python39
     # nodejs_22
     # typescript
-    # dart-sass
+    dart-sass
     bun
-    closurecompiler
+    # closurecompiler
 
     #rust
     # cargo
@@ -67,7 +65,7 @@
     skim
     lazydocker
     bat
-    plantuml-c4
+    # plantuml-c4
     # ventoy
     imagemagick
     nerd-fonts.jetbrains-mono
@@ -82,7 +80,7 @@
     lua-language-server
     taplo
     nil
-    ccls
+    # ccls
     #fmt
     nixfmt-classic
     gopls
@@ -90,34 +88,34 @@
     gofumpt
 
     #docs
-    asciidoctor-with-extensions
+    # asciidoctor-with-extensions
 
     #browser
     w3m
 
     mermaid-cli
-    (writeShellScriptBin "plt" ''
-      if [ -z "$1" ]; then
-        echo "Usage: plt <path_to_puml_file>"
-        exit 1
-      fi
-      puml_path="$1"
+    # (writeShellScriptBin "plt" ''
+    #   if [ -z "$1" ]; then
+    #     echo "Usage: plt <path_to_puml_file>"
+    #     exit 1
+    #   fi
+    #   puml_path="$1"
 
-      # Check if the file exists
-      if [ ! -f "$puml_path" ]; then
-        echo "Error: File '$puml_path' not found."
-        exit 1
-      fi
-      filename="$(basename $puml_path)"
-      title="''${filename%.puml}"
-      error=$(zk new -n diagram --title "$title" 2>&1) 
-      if [ $? -ne 0 ]; then
-        path=$(echo $error | cut -d':' -f4)
-        rm -f $path
-      fi
+    #   # Check if the file exists
+    #   if [ ! -f "$puml_path" ]; then
+    #     echo "Error: File '$puml_path' not found."
+    #     exit 1
+    #   fi
+    #   filename="$(basename $puml_path)"
+    #   title="''${filename%.puml}"
+    #   error=$(zk new -n diagram --title "$title" 2>&1) 
+    #   if [ $? -ne 0 ]; then
+    #     path=$(echo $error | cut -d':' -f4)
+    #     rm -f $path
+    #   fi
 
-      cat $puml_path | plantuml -utxt -p | zk new --interactive diagram --title $title
-    '')
+    #   cat $puml_path | plantuml -utxt -p | zk new --interactive diagram --title $title
+    # '')
   ];
 
   programs.git = {
@@ -126,7 +124,7 @@
     userEmail = "su1im69n@gmail.com";
     extraConfig = {
       init.defaultBranch = "main";
-      core.editor = "nvim";
+      core.editor = "hx";
       diff.tool = "nvimdiff";
     };
   };
@@ -157,13 +155,13 @@
   };
 
   programs.home-manager.enable = true;
-  xdg.enable = true;
-  xdg.mime.enable = true;
-  targets.genericLinux.enable = true;
+  # xdg.enable = true;
+  # xdg.mime.enable = true;
+  # targets.genericLinux.enable = true;
 
-  # The critical missing piece for me
-  xdg.systemDirs.data =
-    [ "${config.home.homeDirectory}/.nix-profile/share/applications" ];
+  # # The critical missing piece for me
+  # xdg.systemDirs.data =
+  #   [ "${config.home.homeDirectory}/.nix-profile/share/applications" ];
 
   programs.helix = {
     enable = true;

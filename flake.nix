@@ -8,11 +8,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nixvim = {
-      url = "github:nix-community/nixvim";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    nixgl.url = "github:nix-community/nixGL";
+    # nixvim = {
+    #   url = "github:nix-community/nixvim";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
+    # nixgl.url = "github:nix-community/nixGL";
 
     minimal-tmux = {
       url = "github:niksingh710/minimal-tmux-status";
@@ -20,23 +20,24 @@
     };
   };
 
-  outputs = { self, nixgl, nixpkgs, home-manager, ... }@inputs:
+  outputs = { self, nixpkgs, home-manager, ... }@inputs:
     let
       pkgs = import nixpkgs {
         system = "x86_64-linux";
-        overlays = [ nixgl.overlay ];
+        # overlays = [ nixgl.overlay ];
       };
     in {
       homeConfigurations."sul" = home-manager.lib.homeManagerConfiguration {
         inherit pkgs;
         modules = [
           ./home.nix
-          inputs.nixvim.homeManagerModules.nixvim
+          # inputs.nixvim.homeManagerModules.nixvim
           ./shell.nix
-          ./nvim/nixvim.nix
+          # ./nvim/nixvim.nix
         ];
         # Optionally use extraSpecialArgs
-        extraSpecialArgs = { inherit inputs nixgl; };
+        # extraSpecialArgs = { inherit inputs nixgl; };
+        extraSpecialArgs = { inherit inputs; };
       };
     };
 }
