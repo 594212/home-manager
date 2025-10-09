@@ -14,3 +14,5 @@ fn lzd { |@a| lazydocker $@a }
 fn lzg { |@a| lazygit $@a }
 fn vi { |@a| nvim $@a }
 fn yy { |@a| yazi $@a }
+fn ll { |@a| e:eza -las type $@a }
+fn lla { |@a| e:eza -la $@a }

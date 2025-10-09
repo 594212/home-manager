@@ -15,7 +15,7 @@
     prezto.enable = true;
     enableCompletion = true;
 
-    initExtraFirst = ''
+    initContent = lib.mkOrder 1500 ''
       source $HOME/.nix-profile/etc/profile.d/nix.sh
       export VISUAL=$EDITOR
 

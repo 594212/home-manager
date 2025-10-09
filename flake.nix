@@ -31,7 +31,7 @@
         inherit pkgs;
         modules = [
           ./home.nix
-          inputs.nixvim.homeManagerModules.nixvim
+          inputs.nixvim.homeModules.nixvim
           ./shell.nix
           ./nvim/nixvim.nix
         ];

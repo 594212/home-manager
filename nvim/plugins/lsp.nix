@@ -76,7 +76,6 @@
         zk.enable = true;
         nil_ls.enable = true;
         clangd.enable = true;
-        ccls.enable = true;
         taplo.enable = true;
         rust_analyzer = {
           installCargo = false;

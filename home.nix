@@ -27,7 +27,7 @@
 
     #c lang
     ninja
-    xmake
+    # xmake
     # cmake
     pkg-config
     gf
@@ -87,7 +87,6 @@
     lua-language-server
     taplo
     nil
-    ccls
     #fmt
     nixfmt-classic
     gopls
@@ -95,7 +94,7 @@
     gofumpt
 
     #docs
-    asciidoctor-with-extensions
+    # asciidoctor-with-extensions
 
     #browsers
     # firefox
