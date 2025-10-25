@@ -15,6 +15,11 @@
   # nixGL.offloadWrapper = "nvidiaPrime";
 
   home.packages = with pkgs; [
+    podman
+    podman-compose
+    netavark
+    aardvark-dns
+
     vim
     micro
     # btop
@@ -123,7 +128,9 @@
   home.sessionVariables = {
     PKG_CONFIG_PATH =
       "${pkgs.openssl.dev}/lib/pkgconfig:/usr/lib/pkgconfig:/usr/lib64/pkgconfig:/usr/share/pkgconfig:/usr/local/lib/pkgconfig";
-    DOCKER_HOST = "unix:///run/user/1000/docker.sock";
+    DOCKER_HOST = "tcp://127.0.0.1:2475";
+    COLORTERM = "truecolor";
+    TERM = "xterm-256color";
     OPENSSL_DEV = "openssl.dev";
     SUDO_EDITOR = "${pkgs.helix}/bin/hx";
   };
