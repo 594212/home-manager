@@ -41,8 +41,8 @@
     php
     # ruby_3_4
     # python39
-    # nodejs_22
-    # typescript
+    nodejs_22
+    typescript
     dart-sass
     bun
     # closurecompiler
@@ -94,28 +94,6 @@
     w3m
 
     mermaid-cli
-    # (writeShellScriptBin "plt" ''
-    #   if [ -z "$1" ]; then
-    #     echo "Usage: plt <path_to_puml_file>"
-    #     exit 1
-    #   fi
-    #   puml_path="$1"
-
-    #   # Check if the file exists
-    #   if [ ! -f "$puml_path" ]; then
-    #     echo "Error: File '$puml_path' not found."
-    #     exit 1
-    #   fi
-    #   filename="$(basename $puml_path)"
-    #   title="''${filename%.puml}"
-    #   error=$(zk new -n diagram --title "$title" 2>&1) 
-    #   if [ $? -ne 0 ]; then
-    #     path=$(echo $error | cut -d':' -f4)
-    #     rm -f $path
-    #   fi
-
-    #   cat $puml_path | plantuml -utxt -p | zk new --interactive diagram --title $title
-    # '')
   ];
 
   programs.git = {
@@ -137,10 +115,6 @@
     "$HOME/.cache/.bun/bin"
   ];
   home.file = {
-    ".config/zk" = {
-      source = ./zk;
-      recursive = true;
-    };
     ".config/elvish" = {
       source = ./elvish;
       recursive = true;

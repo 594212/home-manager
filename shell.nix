@@ -115,6 +115,16 @@
       add_newline = false;
       scan_timeout = 10;
       directory.style = "white";
+      nodejs.disabled = true;
+
+      php.disabled = true;
+      rust.disabled = true;
+      golang.disabled = true;
+      bun.disabled = true;
+      java.disabled = true;
+      docker_context.disabled = true;
+      container.disabled = true;
+
       character = {
         success_symbol = "~>";
         error_symbol = "~>(red)";
