@@ -5,7 +5,11 @@
     plugins.neo-tree = {
       enable = true;
 
-      filesystem = { window = { mappings = { "<M-a>" = "close_window"; }; }; };
+      settings = {
+        filesystem = {
+          window = { mappings = { "<M-a>" = "close_window"; }; };
+        };
+      };
     };
 
     # https://nix-community.github.io/nixvim/keymaps/index.html

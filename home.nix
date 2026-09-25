@@ -5,9 +5,6 @@
   home.homeDirectory = "/home/sul";
   home.stateVersion = "24.11"; # Please read the comment before changing.
 
-  nixpkgs.config.allowUnfreePredicate = pkg:
-    builtins.elem (lib.getName pkg) [ "vscode" ];
-
   fonts.fontconfig.enable = true;
 
   nixGL.packages = nixgl.packages;
@@ -16,10 +13,11 @@
 
   home.packages = with pkgs; [
     tectonic
+    elan
 
     vim
     micro
-    vscode
+    vscodium
     nekoray
     btop
 
@@ -42,6 +40,7 @@
     zls
 
     go
+    tinygo
     php
     # ruby_3_4
     # python39
@@ -69,7 +68,6 @@
     tldr
     ripgrep
     skim
-    lazydocker
     bat
     plantuml-c4
     # ventoy
@@ -103,37 +101,17 @@
     urlencode
 
     mermaid-cli
-    (writeShellScriptBin "plt" ''
-      if [ -z "$1" ]; then
-        echo "Usage: plt <path_to_puml_file>"
-        exit 1
-      fi
-      puml_path="$1"
-
-      # Check if the file exists
-      if [ ! -f "$puml_path" ]; then
-        echo "Error: File '$puml_path' not found."
-        exit 1
-      fi
-      filename="$(basename $puml_path)"
-      title="''${filename%.puml}"
-      error=$(zk new -n diagram --title "$title" 2>&1) 
-      if [ $? -ne 0 ]; then
-        path=$(echo $error | cut -d':' -f4)
-        rm -f $path
-      fi
-
-      cat $puml_path | plantuml -utxt -p | zk new --interactive diagram --title $title
-    '')
   ];
 
   programs.git = {
     enable = true;
-    userName = "sul";
-    userEmail = "su1im69n@gmail.com";
-    extraConfig = {
+    settings = {
+      user = {
+        name = "sul";
+        email = "su1im69n@gmail.com";
+      };
       init.defaultBranch = "main";
-      core.editor = "nvim";
+      core.editor = "hx";
       diff.tool = "nvimdiff";
     };
   };
@@ -144,12 +122,11 @@
     "$HOME/go/bin"
     "$HOME/.local/bin"
     "$HOME/.cache/.bun/bin"
+    "$HOME/opt/flutter/bin"
+    "$HOME/c3"
+    "android/sdk/platform-tools"
   ];
   home.file = {
-    ".config/zk" = {
-      source = ./zk;
-      recursive = true;
-    };
     ".config/elvish" = {
       source = ./elvish;
       recursive = true;
@@ -158,7 +135,7 @@
   home.sessionVariables = {
     PKG_CONFIG_PATH =
       "${pkgs.openssl.dev}/lib/pkgconfig:/usr/lib/pkgconfig:/usr/lib64/pkgconfig:/usr/share/pkgconfig:/usr/local/lib/pkgconfig";
-    DOCKER_HOST = "unix:///run/user/1000/docker.sock";
+    DOCKER_HOST = "unix:///run/user/1000/podman/podman.sock";
     OPENSSL_DEV = "openssl.dev";
     SUDO_EDITOR = "${pkgs.helix}/bin/hx";
   };
@@ -209,12 +186,54 @@
   programs.lazygit = {
     enable = true;
     settings.promptToReturnFromSubprocess = false;
+    settings.customCommands = [
+      {
+        key = "E";
+        context = "global";
+        prompts = [{
+          type = "input";
+          title = "Commit Message:";
+          initialValue = "";
+        }];
+        command =
+          ''git commit --allow-empty -m "{{index .PromptResponses 0}}"'';
+        loadingText = "Initializing commit...";
+      }
+      {
+        key = "<c-e>";
+        context = "global";
+        command = "git commit --allow-empty";
+        output = "terminal";
+      }
+    ];
   };
 
-  # programs.gh = {
-  #   enable = true;
-  #   settings.git_protocol = "ssh";
-  # };
+  programs.lazydocker = {
+    enable = true;
+    settings = {
+      gui.returnImmediately = true;
+      gui.theme = {
+        # activeBorderColor = [ "red" "bold" ];
+        # inactiveBorderColor = [ "blue" ];
+      };
+      commandTemplates.dockerCompose = "podman-compose";
+      customCommands = {
+        containers = [
+          {
+            name = "bash";
+            attach = true;
+            command = "podman exec -it {{ .Container.ID }} bash";
+            serviceNames = [ ];
+          }
+          {
+            name = "postgres";
+            attach = true;
+            command = "podman exec -it {{ .Container.ID }} psql";
+            serviceNames = [ ];
+          }
+        ];
+      };
+    };
 
-  # programs.gh-dash = { enable = true; };
+  };
 }

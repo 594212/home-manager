@@ -362,7 +362,6 @@
     ];
 
     plugins = {
-      zk.enable = true;
       diffview.enable = true;
       vim-surround.enable = true;
       plantuml-syntax.enable = true;

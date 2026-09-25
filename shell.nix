@@ -1,6 +1,7 @@
 { config, pkgs, lib, inputs, ... }: {
 
   programs.zsh = {
+    dotDir = "${config.xdg.configHome}/zsh";
     enable = true;
     defaultKeymap = "emacs";
     shellAliases = {
@@ -9,6 +10,10 @@
       vi = "nvim";
       yy = "yazi";
       pf = "fzf --preview 'bat --color=always --style=numbers,changes {1}'";
+      code = "codium";
+      reboot2win =
+        "sudo grub2-reboot 'Windows Boot Manager (on /dev/nvme1n1p1)' && sudo reboot";
+      docker = "podman";
     };
 
     autosuggestion.enable = true;
@@ -39,6 +44,10 @@
       yy = "yazi";
       pf = "fzf --preview 'bat --color=always --style=numbers,changes {1}'";
       ll = "ls -las type";
+      code = "codium";
+      reboot2win =
+        "sudo grub2-reboot 'Windows Boot Manager (on /dev/nvme1n1p1)' && sudo reboot";
+      docker = "podman";
     };
 
     bashrcExtra = ''
@@ -55,6 +64,8 @@
       fzf = "sk";
       vi = "nvim";
       yy = "yazi";
+      code = "codium";
+      docker = "podman";
     };
 
     configFile.text = ''
@@ -171,7 +182,11 @@
     enableZshIntegration = true;
     settings = {
       log = { enabled = false; };
-      manager = {
+      opener.bulk-rename = [{
+        run = "hx %s";
+        block = true;
+      }];
+      mgr = {
         ratio = [ 2 2 6 ];
         show_hidden = false;
         sort_by = "mtime";
@@ -290,88 +305,6 @@
       };
     };
   };
-  programs.zk = {
-    enable = true;
-    settings = {
-      notebook.dir = "~/journal";
-
-      note = {
-        language = "en";
-        default-title = "Untitled";
-        filename = "{{id}}-{{slug title}}";
-        extension = "md";
-        template = "default.md";
-        id-charset = "alphanum";
-        id-length = 4;
-        id-case = "lower";
-      };
-
-      format.markdown = {
-        # Format used to generate links between notes.
-        # Either "wiki", "markdown" or a custom template. Default is "markdown".
-        link-format = "wiki";
-        # Indicates whether a link's path will be percent-encoded.
-        # Defaults to true for "markdown" format and false for "wiki" format.
-        #link-encode-path = true
-        # Indicates whether a link's path file extension will be removed.
-        # Defaults to true.
-        #link-drop-extension = true
-
-        # Enable support for #hashtags.
-        hashtags = true;
-        # Enable support for :colon:separated:tags:.
-        colon-tags = true;
-        # Enable support for Bear's #multi-word tags#
-        # Hashtags must be enabled for multi-word tags to work.
-        multiword-tags = false;
-      };
-
-      # EXTERNAL TOOLS
-      tool = {
-        # Default shell used by aliases and commands.
-        shell = "${pkgs.zsh}/bin/zsh";
-        # Pager used to scroll through long output.
-        pager = "less -FIRX";
-        # Command used to preview a note during interactive fzf mode.
-        fzf-preview = "bat -p --color always {-1}";
-      };
-      # NAMED FILTERS
-      filter.recents = "--sort created- --created-after 'last two weeks'";
-
-      group.daily = {
-        # Directories listed here will automatically use this group when creating notes.
-        paths = [ "journal/daily" ];
-
-        note = {
-          # %Y-%m-%d is actually the default format, so you could use {{format-date now}} instead.
-          filename = "{{format-date now '%Y-%m-%d'}}";
-          extension = "md";
-          template = "daily.md";
-        };
-      };
-
-      group.diagram = {
-        note = {
-          extension = "md";
-          filename = "{{title}}";
-          template = "diagram.md";
-        };
-      };
-      # COMMAND ALIASES
-      alias = {
-        # Edit the last modified note.
-        edlast = "zk edit --limit 1 --sort modified- $@";
-        # Edit the notes selected interactively among the notes created the last two weeks.
-        recent =
-          "zk edit --sort created- --created-after 'last two weeks' --interactive";
-        # Show a random note.
-        lucky = "zk list --quiet --format full --sort random --limit 1";
-        # daily = ''zk new --no-input "$ZK_NOTEBOOK_DIR/journal/daily"'';
-      };
-      extra.author = "Suleiman";
-    };
-  };
-
   programs.eza = {
     enable = true;
     enableNushellIntegration = true;

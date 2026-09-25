@@ -73,7 +73,6 @@
       servers = {
 
         marksman.enable = true;
-        zk.enable = true;
         nil_ls.enable = true;
         clangd.enable = true;
         taplo.enable = true;
