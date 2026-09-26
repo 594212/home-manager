@@ -172,6 +172,15 @@
       };
       theme = "cyan_light_alacritty";
       keys.normal = { "C-n" = [ "search_selection" "extend_search_next" ]; };
+      keys.insert = {
+        # Alacritty sends Shift+Enter as ESC CR (for Claude Code), which helix reads as Alt+Enter
+        "A-ret" = "insert_newline";
+        # Word motions; helix has none in insert mode by default
+        "C-left" = "move_prev_word_start";
+        "C-right" = "move_next_word_end";
+        "A-b" = "move_prev_word_start";
+        "A-f" = "move_next_word_end";
+      };
     };
     # cyan_light with its background matched to alacritty's primary.background
     themes.cyan_light_alacritty = {
