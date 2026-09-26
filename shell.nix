@@ -26,11 +26,6 @@
 
       bindkey '^H' backward-kill-word
       unsetopt alwaystoend
-
-
-      #THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
-      export SDKMAN_DIR="$HOME/.sdkman"
-      [[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
     '';
   };
 
@@ -306,6 +301,12 @@
         {
           key = "F11";
           action = "ToggleFullscreen";
+        }
+        # Shift+Enter = newline in Claude Code (what /terminal-setup would add)
+        {
+          key = "Return";
+          mods = "Shift";
+          chars = "\\u001b\\r";
         }
       ];
 
