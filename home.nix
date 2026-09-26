@@ -12,6 +12,12 @@
   # nixGL.offloadWrapper = "nvidiaPrime";
 
   home.packages = with pkgs; [
+    # wl-copy in its own session: apps (e.g. claude) spawn it in their process
+    # group, so Ctrl+Z would stop it too and every paste would hang forever.
+    (writeShellScriptBin "wl-copy" ''
+      exec ${util-linux}/bin/setsid ${wl-clipboard}/bin/wl-copy "$@"
+    '')
+
     uv
     elan
 
@@ -121,7 +127,9 @@
     "$HOME/.cache/.bun/bin"
     "$HOME/opt/flutter/bin"
     "$HOME/c3"
-    "android/sdk/platform-tools"
+    "$HOME/android/sdk/platform-tools"
+    "$HOME/android/sdk/cmdline-tools/latest/bin"
+    "$HOME/android/sdk/emulator"
     "$HOME/.local/texlive/current/bin/x86_64-linux"
   ];
   home.file = {
@@ -136,6 +144,9 @@
     DOCKER_HOST = "unix:///run/user/1000/podman/podman.sock";
     OPENSSL_DEV = "openssl.dev";
     SUDO_EDITOR = "${pkgs.helix}/bin/hx";
+    # Flutter/Android: SDK and JDK come from Android Studio (/opt/android-studio)
+    ANDROID_HOME = "$HOME/android/sdk";
+    ANDROID_SDK_ROOT = "$HOME/android/sdk";
   };
 
   programs.home-manager.enable = true;
