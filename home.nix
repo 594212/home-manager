@@ -7,18 +7,16 @@
 
   fonts.fontconfig.enable = true;
 
-  nixGL.packages = nixgl.packages;
-  nixGL.defaultWrapper = "mesa";
-  nixGL.offloadWrapper = "nvidiaPrime";
+  # nixGL.packages = nixgl.packages;
+  # nixGL.defaultWrapper = "mesa";
+  # nixGL.offloadWrapper = "nvidiaPrime";
 
   home.packages = with pkgs; [
-    tectonic
+    uv
     elan
 
     vim
     micro
-    vscodium
-    nekoray
     btop
 
     elvish
@@ -96,7 +94,6 @@
 
     #browsers
     # firefox
-    brave
     w3m
     urlencode
 
@@ -125,6 +122,7 @@
     "$HOME/opt/flutter/bin"
     "$HOME/c3"
     "android/sdk/platform-tools"
+    "$HOME/.local/texlive/current/bin/x86_64-linux"
   ];
   home.file = {
     ".config/elvish" = {

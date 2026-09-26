@@ -247,7 +247,8 @@
 
   programs.alacritty = {
     enable = true;
-    package = (config.lib.nixGL.wrap pkgs.alacritty);
+    # package = (config.lib.nixGL.wrap pkgs.alacritty);
+    package = null;
     settings = {
       colors = {
         primary.background = "#ebebeb";

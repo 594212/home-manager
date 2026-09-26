@@ -20,7 +20,7 @@ Flakes only see files tracked by git: a newly created `.nix` file must be `git a
 
 ## Scope policy
 
-Nix/Home Manager is for CLI/TUI apps only. GUI apps are installed with another package manager (e.g. dnf/Flatpak), not added here. Don't add new GUI packages or `programs.*` GUI modules; existing ones (alacritty, vscodium, nekoray) are legacy.
+Nix/Home Manager is for CLI/TUI apps only. GUI apps are installed with another package manager (e.g. dnf/Flatpak), not added here. Don't add new GUI packages or `programs.*` GUI modules. Alacritty's binary comes from dnf (`package = null`); Nix only manages its config. nixGL is kept commented out in `home.nix` as documentation of the working setup.
 
 ## Architecture
 
@@ -31,6 +31,6 @@ Nix/Home Manager is for CLI/TUI apps only. GUI apps are installed with another p
 - `nvim/nixvim.nix` — Neovim via the nixvim home-manager module, based on kickstart.nixvim. Plugins live in `nvim/plugins/*.nix` and are enabled by listing them in the `imports` of `nixvim.nix`; the optional `kickstart/plugins/*` files are toggled by (un)commenting their import lines.
 - `inputs.nixvim.homeModules.nixvim` — the nixvim module itself.
 
-`extraSpecialArgs` passes `inputs` and `nixgl` to all modules. GUI apps need nixGL on this non-NixOS host: wrap them with `config.lib.nixGL.wrap` (see alacritty in `shell.nix`). `targets.genericLinux.enable` and the `xdg.systemDirs.data` entry are what make Nix-installed apps show up in the desktop environment.
+`extraSpecialArgs` passes `inputs` and `nixgl` to all modules. `targets.genericLinux.enable` and the `xdg.systemDirs.data` entry are what make Nix-installed apps show up in the desktop environment.
 
 Conventions: podman stands in for docker (`docker` alias, `DOCKER_HOST`, lazydocker compose command); helix (`hx`) is the git/sudo editor. `themes.hx` is a plain list of helix theme names, not a Nix file.
