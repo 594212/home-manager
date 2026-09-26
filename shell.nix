@@ -236,6 +236,17 @@
       bind s split-window -v -c "#{pane_current_path}"
       bind | split-window -h -c "#{pane_current_path}"
       bind - split-window -v -c "#{pane_current_path}"
+
+      # Copy mode like nvim: v/V/C-v select, y copies to the system clipboard
+      set -s copy-command '${pkgs.wl-clipboard}/bin/wl-copy'
+      bind Escape copy-mode
+      bind -T copy-mode-vi v send -X begin-selection
+      bind -T copy-mode-vi V send -X select-line
+      bind -T copy-mode-vi C-v send -X rectangle-toggle
+      bind -T copy-mode-vi y send -X copy-pipe-and-cancel
+      bind -T copy-mode-vi Escape send -X cancel
+      # Mouse drag copies but keeps the selection visible
+      bind -T copy-mode-vi MouseDragEnd1Pane send -X copy-pipe-no-clear
     '';
     plugins = with pkgs; [
       {
