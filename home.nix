@@ -159,8 +159,16 @@
           select = "underline";
         };
       };
-      theme = "cyan_light";
+      theme = "cyan_light_alacritty";
       keys.normal = { "C-n" = [ "search_selection" "extend_search_next" ]; };
+    };
+    # cyan_light with its background matched to alacritty's primary.background
+    themes.cyan_light_alacritty = {
+      inherits = "cyan_light";
+      palette = {
+        shade00 = "#ebebeb";
+        background = "#ebebeb";
+      };
     };
     languages = {
       language-server.rust-analyzer = with pkgs; {
