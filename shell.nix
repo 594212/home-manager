@@ -303,6 +303,10 @@
           mods = "Control|Shift";
           action = "CreateNewWindow";
         }
+        {
+          key = "F11";
+          action = "ToggleFullscreen";
+        }
       ];
 
       terminal.shell = {
