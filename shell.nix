@@ -200,7 +200,7 @@
     enable = true;
     clock24 = true;
     baseIndex = 1;
-    prefix = "C-w";
+    prefix = "C-b";
     disableConfirmationPrompt = true;
     terminal = "xterm-256color";
     escapeTime = 0;
@@ -209,6 +209,33 @@
       set-option -g status-position top
       set -ga terminal-overrides ',*:Ss=\E[%p1%d q:Se=\E[2 q'
       setw -g mode-keys vi
+
+      # Alt layer: move between panes (hjkl + arrows), jump to windows 1-9
+      bind -n M-h select-pane -L
+      bind -n M-j select-pane -D
+      bind -n M-k select-pane -U
+      bind -n M-l select-pane -R
+      bind -n M-Left select-pane -L
+      bind -n M-Down select-pane -D
+      bind -n M-Up select-pane -U
+      bind -n M-Right select-pane -R
+      bind -n M-S-Left resize-pane -L 5
+      bind -n M-S-Down resize-pane -D 3
+      bind -n M-S-Up resize-pane -U 3
+      bind -n M-S-Right resize-pane -R 5
+      ${lib.concatMapStrings (i: ''
+        bind -n M-${toString i} select-window -t ${toString i}
+      '') (lib.range 1 9)}
+      # New windows/splits open in the current directory
+      bind c new-window -c "#{pane_current_path}"
+      bind n new-window -c "#{pane_current_path}"
+      bind % split-window -h -c "#{pane_current_path}"
+      bind '"' split-window -v -c "#{pane_current_path}"
+      # Splits like nvim/helix (Ctrl+w v/s), plus | and - aliases
+      bind v split-window -h -c "#{pane_current_path}"
+      bind s split-window -v -c "#{pane_current_path}"
+      bind | split-window -h -c "#{pane_current_path}"
+      bind - split-window -v -c "#{pane_current_path}"
     '';
     plugins = with pkgs; [
       {

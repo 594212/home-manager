@@ -234,4 +234,8 @@
     };
 
   };
+
+  # Super+1-9 switch to the Nth dash app; with no favorites pinned, the dash
+  # holds only running apps, so this switches between running apps.
+  dconf.settings."org/gnome/shell".favorite-apps = [ ];
 }
