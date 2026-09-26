@@ -254,7 +254,25 @@
 
   };
 
-  # Super+1-9 switch to the Nth dash app; with no favorites pinned, the dash
-  # holds only running apps, so this switches between running apps.
+  # No favorites pinned: the dash holds only running apps. Super+1-9 comes from
+  # the Dash to Dock extension (installed outside Nix), which numbers running
+  # apps; GNOME's own Super+N bindings only cover favorites and would shadow it.
   dconf.settings."org/gnome/shell".favorite-apps = [ ];
+  dconf.settings."org/gnome/shell/keybindings" = lib.genAttrs
+    (map (i: "switch-to-application-${toString i}") (lib.range 1 9))
+    (_: [ ]);
+  # Dash to Dock is only used for Super+N: keep the dock itself out of sight.
+  # No intellihide (it shows the dock over an empty desktop), autohide with a
+  # pressure barrier too high to trigger, and no dock popup on Super+N.
+  dconf.settings."org/gnome/shell/extensions/dash-to-dock" = {
+    intellihide = false;
+    autohide = true;
+    require-pressure-to-show = true;
+    pressure-threshold = 100000.0;
+    hotkeys-show-dock = false;
+    hotkeys-overlay = false;
+    show-trash = false;
+    show-mounts = false;
+    shortcut-timeout = 0.4;
+  };
 }
