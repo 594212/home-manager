@@ -191,8 +191,23 @@
       };
     };
     languages = {
+      # Through lspmux, so rust-analyzer outlives helix (see services below)
       language-server.rust-analyzer = with pkgs; {
-        command = "${rust-analyzer}/bin/rust-analyzer";
+        command = "${lspmux}/bin/lspmux";
+        args =
+          [ "client" "--server-path" "${rust-analyzer}/bin/rust-analyzer" ];
+      };
+      # Dart SDK comes from the Flutter checkout (see sessionPath)
+      language-server.dart = {
+        command = "${pkgs.lspmux}/bin/lspmux";
+        args = [
+          "client"
+          "--server-path"
+          "${config.home.homeDirectory}/opt/flutter/bin/dart"
+          "--"
+          "language-server"
+          "--client-id=helix"
+        ];
       };
       language = [
         {
@@ -207,6 +222,17 @@
         }
       ];
     };
+  };
+
+  # lspmux keeps language servers alive (default 5 min) after the last helix closes
+  xdg.configFile."lspmux/config.toml".text = ''
+    pass_environment = ["PATH", "HOME", "RUSTUP_HOME", "CARGO_HOME"]
+  '';
+  systemd.user.services.lspmux = {
+    Unit.Description = "lspmux language server multiplexer";
+    Service.ExecStart = "${pkgs.lspmux}/bin/lspmux server";
+    Service.Restart = "on-failure";
+    Install.WantedBy = [ "default.target" ];
   };
 
   programs.lazygit = {
@@ -268,8 +294,7 @@
   # apps; GNOME's own Super+N bindings only cover favorites and would shadow it.
   dconf.settings."org/gnome/shell".favorite-apps = [ ];
   dconf.settings."org/gnome/shell/keybindings" = lib.genAttrs
-    (map (i: "switch-to-application-${toString i}") (lib.range 1 9))
-    (_: [ ]);
+    (map (i: "switch-to-application-${toString i}") (lib.range 1 9)) (_: [ ]);
   # Dash to Dock is only used for Super+N: keep the dock itself out of sight.
   # No intellihide (it shows the dock over an empty desktop), autohide with a
   # pressure barrier too high to trigger, and no dock popup on Super+N.
