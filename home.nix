@@ -197,18 +197,6 @@
         args =
           [ "client" "--server-path" "${rust-analyzer}/bin/rust-analyzer" ];
       };
-      # Dart SDK comes from the Flutter checkout (see sessionPath)
-      language-server.dart = {
-        command = "${pkgs.lspmux}/bin/lspmux";
-        args = [
-          "client"
-          "--server-path"
-          "${config.home.homeDirectory}/opt/flutter/bin/dart"
-          "--"
-          "language-server"
-          "--client-id=helix"
-        ];
-      };
       language = [
         {
           auto-format = true;
