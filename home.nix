@@ -323,4 +323,6 @@
     show-mounts = false;
     shortcut-timeout = 0.4;
   };
+  dconf.settings."org/gnome/desktop/wm/keybindings".always-on-top =
+    [ "<Super>t" ];
 }
