@@ -73,6 +73,7 @@
     ripgrep
     skim
     bat
+    glow
     plantuml-c4
     # ventoy
     # mangohud //fps checker
@@ -211,6 +212,27 @@
       ];
     };
   };
+
+  # glow: when piped (glow f.md | less) it sees no TTY and drops all color,
+  # so let it run the pager itself (less -r) instead; `glow -t` is the TUI
+  xdg.configFile."glow/glow.yml".text = ''
+    style: "${config.xdg.configHome}/glow/light.json"
+    pager: true
+    mouse: true
+    width: 100
+  '';
+  # glamour's stock light style (glow/light.json, glamour v0.8.0) with plain
+  # text for chroma error/punctuation/operator: untagged code blocks with
+  # box-drawing trees otherwise get red-on-pink branches
+  xdg.configFile."glow/light.json".text = builtins.toJSON
+    (lib.recursiveUpdate (lib.importJSON ./glow/light.json) {
+      code_block.chroma = let plain = { color = "#2A2A2A"; };
+      in {
+        error = plain;
+        punctuation = plain;
+        operator = plain;
+      };
+    });
 
   # lspmux keeps language servers alive (default 5 min) after the last helix closes
   xdg.configFile."lspmux/config.toml".text = ''
