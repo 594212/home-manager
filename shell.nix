@@ -175,11 +175,23 @@
     enableBashIntegration = true;
     enableNushellIntegration = true;
     enableZshIntegration = true;
+    plugins.piper = pkgs.yaziPlugins.piper;
     settings = {
       log = { enabled = false; };
-      opener.bulk-rename = [{
-        run = "hx %s";
+      # yazi's default "edit" opener uses $EDITOR (nvim); use helix
+      opener.edit = [{
+        run = ''hx "$@"'';
         block = true;
+        for = "unix";
+      }];
+      opener.bulk-rename = [{
+        run = ''hx "$@"'';
+        block = true;
+      }];
+      # markdown preview through glow (piper replaces the old glow.yazi)
+      plugin.prepend_previewers = [{
+        name = "*.md";
+        run = ''piper -- CLICOLOR_FORCE=1 glow -w=$w "$1"'';
       }];
       mgr = {
         ratio = [ 2 2 6 ];
