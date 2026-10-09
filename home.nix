@@ -182,9 +182,9 @@
         "A-ret" = "insert_newline";
         # Word motions; helix has none in insert mode by default
         "C-left" = "move_prev_word_start";
-        "C-right" = "move_next_word_end";
+        "C-right" = [ "move_next_word_end" "move_char_right" ];
         "A-b" = "move_prev_word_start";
-        "A-f" = "move_next_word_end";
+        "A-f" = [ "move_next_word_end" "move_char_right" ];
       };
     };
     # cyan_light with its background matched to alacritty's primary.background
