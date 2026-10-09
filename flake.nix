@@ -33,6 +33,7 @@
           ./home.nix
           inputs.nixvim.homeModules.nixvim
           ./shell.nix
+          ./mpv.nix
           ./nvim/nixvim.nix
         ];
         # Optionally use extraSpecialArgs

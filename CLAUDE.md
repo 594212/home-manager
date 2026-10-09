@@ -24,10 +24,11 @@ Nix/Home Manager is for CLI/TUI apps only. GUI apps are installed with another p
 
 ## Architecture
 
-`flake.nix` defines one output, `homeConfigurations."sul"` (x86_64-linux), composed of four modules:
+`flake.nix` defines one output, `homeConfigurations."sul"` (x86_64-linux), composed of five modules:
 
 - `home.nix` — packages, git, helix, lazygit, lazydocker, session vars/paths, and `home.file` links. The raw `elvish/` directory (`rc.elv`) is symlinked into `~/.config` from here rather than generated.
 - `shell.nix` — shells (zsh, bash, nushell) and their integrations (zoxide, starship, atuin, fzf, carapace, direnv, yazi, eza, broot), plus tmux and alacritty. Shell aliases are duplicated per shell (and again as functions in `elvish/rc.elv`); keep them in sync when changing one.
+- `mpv.nix` — mpv config (binary from dnf) and its key layer: one `keys` list feeds both `input.conf` (bare keys, mpv focused) and global GNOME shortcuts (same keys under the `Ctrl+Super` prefix, sent to mpv via `mpvctl` over the IPC socket).
 - `nvim/nixvim.nix` — Neovim via the nixvim home-manager module, based on kickstart.nixvim. Plugins live in `nvim/plugins/*.nix` and are enabled by listing them in the `imports` of `nixvim.nix`; the optional `kickstart/plugins/*` files are toggled by (un)commenting their import lines.
 - `inputs.nixvim.homeModules.nixvim` — the nixvim module itself.
 
