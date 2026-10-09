@@ -22,6 +22,15 @@ Flakes only see files tracked by git: a newly created `.nix` file must be `git a
 
 Nix/Home Manager is for CLI/TUI apps only. GUI apps are installed with another package manager (e.g. dnf/Flatpak), not added here. Don't add new GUI packages or `programs.*` GUI modules. Alacritty's binary comes from dnf (`package = null`); Nix only manages its config. nixGL is kept commented out in `home.nix` as documentation of the working setup.
 
+### Compilers and toolchains
+
+Pick one source per toolchain (Nix, dnf, or a vendor installer) and check what is already installed before adding anything; no duplicates across package managers.
+
+- **C/C++ (strict): not from Nix.** A Nix `clang`/`gcc`/`cmake` can't see Fedora's headers and libs, so every dependency would also have to come from Nix into the home profile. Use dnf (they stay commented out in `home.nix`). Self-contained toolchains like `zig`, `go`, `nodejs` are fine in Nix.
+- **Java (less strict):** a JDK is self-contained, so Nix would work for plain Java; it only breaks with native libs (JavaFX, LWJGL/OpenGL, JNI `.so`). Preferred: dnf `java-XX-openjdk-devel`, per-project `JAVA_HOME` via direnv, and build tools from project wrappers (`./gradlew`, `./mvnw`) rather than global gradle/maven. No SDKMAN is installed.
+- **Rust: rustup, not Nix.** Toolchains in `~/.rustup` (default is nightly, plus stable), binaries in `~/.cargo/bin` (on `sessionPath`). Update with `rustup update`; cargo-installed tools with `cargo install-update -a`. nvim's `rust_analyzer` uses the rustup one (`installCargo`/`installRustc = false`). Keep `cargo`/`rustc` commented out in `home.nix`.
+- **Android/Flutter: outside Nix.** Android Studio in `/opt/android-studio` (its bundled JBR is the JDK Flutter/Gradle use), SDK in `~/android/sdk`, Flutter git checkout in `~/opt/flutter` (update with `flutter upgrade`). `home.nix` only adds their PATH entries and `ANDROID_HOME`/`ANDROID_SDK_ROOT`. Run `flutter doctor -v` before changing this setup.
+
 ## Architecture
 
 `flake.nix` defines one output, `homeConfigurations."sul"` (x86_64-linux), composed of five modules:
