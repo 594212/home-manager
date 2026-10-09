@@ -132,6 +132,8 @@
     "$HOME/android/sdk/cmdline-tools/latest/bin"
     "$HOME/android/sdk/emulator"
     "$HOME/.local/texlive/current/bin/x86_64-linux"
+    # CUDA from NVIDIA's dnf repo; the alternatives symlink picks the version
+    "/usr/local/cuda/bin"
   ];
   home.file = {
     ".config/elvish" = {
