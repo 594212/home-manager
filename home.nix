@@ -146,6 +146,8 @@
       "${pkgs.openssl.dev}/lib/pkgconfig:/usr/lib/pkgconfig:/usr/lib64/pkgconfig:/usr/share/pkgconfig:/usr/local/lib/pkgconfig";
     DOCKER_HOST = "unix:///run/user/1000/podman/podman.sock";
     OPENSSL_DEV = "openssl.dev";
+    # less (git, glow, man): wheel/touchpad scrolling needs --mouse, esp. under tmux
+    LESS = "-FRX --mouse --wheel-lines=3";
     SUDO_EDITOR = "${pkgs.helix}/bin/hx";
     # Flutter/Android: SDK and JDK come from Android Studio (/opt/android-studio)
     ANDROID_HOME = "$HOME/android/sdk";
